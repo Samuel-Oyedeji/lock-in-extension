@@ -3,7 +3,7 @@
   "name": "Lock In",
   "short_name": "Lock In",
   "version": "1.2.0",
-  "description": "Tracks the time you actually spend on each site, sets daily limits, and locks sites when you hit them. 100% local.",
+  "description": "Tracks the time you actually spend on each site, sets daily limits, and locks sites when you hit them. History stays on your device.",
   "minimum_chrome_version": "120",
   "icons": {
     "16": "icons/icon16.png",
@@ -33,13 +33,20 @@
     "scripting",
     "favicon"
   ],
-  "host_permissions": ["<all_urls>"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["content/overlay.js"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/overlay.js"
+      ],
       "run_at": "document_start"
     }
-  ],
-  "web_accessible_resources": []
+  ]
 }

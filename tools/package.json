@@ -6,7 +6,9 @@
     "icons": "node icons.mjs",
     "test": "node e2e.mjs",
     "test:real-sites": "node real-sites.mjs",
-    "test:live": "node live.mjs"
+    "test:live": "node live.mjs",
+    "package": "node package.mjs",
+    "store-assets": "node store-assets.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^23.0.0"

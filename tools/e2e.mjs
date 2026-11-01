@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { CHROME } from './chrome-path.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const EXT = path.resolve(here, '../extension');
+const EXT = process.env.EXT ? path.resolve(process.env.EXT) : path.resolve(here, '../extension');
 const SHOTS = path.join(here, 'shots');
 mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

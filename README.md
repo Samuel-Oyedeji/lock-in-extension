@@ -91,6 +91,10 @@ tools/
   icons.mjs            regenerates the icons
 ```
 
+## Publishing
+
+`store/RELEASE.md` walks through the Chrome Web Store release. `store/listing.md` has the text for every field, `store/images/` has the screenshots and promo tiles, and `docs/` holds the privacy policy served by GitHub Pages at https://samuel-oyedeji.github.io/lock-in-extension/privacy.html. Build the upload zip with `cd tools && npm run package`.
+
 ## Testing
 
 ```bash
