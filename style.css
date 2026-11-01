@@ -1,0 +1,124 @@
+:root {
+  --paper: #d9e2d6;
+  --card: #e7eee4;
+  --ink: #1b2e4b;
+  --ink-2: #55657a;
+  --rule: rgba(27, 46, 75, 0.14);
+  --red: #c8342b;
+  --display: 'DIN Condensed', 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1828;
+    --card: #142238;
+    --ink: #dbe5d8;
+    --ink-2: #92a2b4;
+    --rule: rgba(219, 229, 216, 0.14);
+    --red: #e3594f;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 var(--body);
+}
+main {
+  width: min(760px, 100% - 32px);
+  margin: 40px auto 64px;
+  padding: 36px 40px;
+  border-radius: 6px;
+  background: var(--card);
+}
+.wordmark {
+  display: inline-block;
+  margin-bottom: 24px;
+  font: 700 26px/1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.wordmark::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin: 0 9px 4px 0;
+  border-radius: 2px;
+  background: var(--red);
+  vertical-align: middle;
+}
+h1 {
+  margin: 0 0 6px;
+  font: 700 clamp(36px, 7vw, 52px)/0.95 var(--display);
+  text-transform: uppercase;
+}
+h2 {
+  margin: 32px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--ink);
+  font: 700 22px/1.1 var(--display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.meta {
+  margin: 0 0 24px;
+  font: 13px var(--mono);
+  color: var(--ink-2);
+}
+.lede {
+  font-size: 18px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+code {
+  font: 0.9em var(--mono);
+}
+ul {
+  padding-left: 22px;
+}
+li + li {
+  margin-top: 4px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+th,
+td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font: 600 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.table-wrap {
+  overflow-x: auto;
+}
+footer {
+  margin-top: 40px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+@media (max-width: 560px) {
+  main {
+    margin: 16px auto 32px;
+    padding: 24px 20px;
+  }
+}

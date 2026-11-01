@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lock In · Privacy policy</title>
+    <meta name="description" content="Lock In keeps your browsing history on your device. No servers, no accounts, no analytics." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <a class="wordmark" href="./">Lock In</a>
+      <h1>Privacy policy</h1>
+      <p class="meta">Last updated: November 1, 2026 · applies to Lock In 1.2.0 and later</p>
+
+      <p class="lede">
+        Lock In is a Chrome extension that tracks how long you spend on websites and locks sites when you hit the
+        daily limits you set. Your browsing history stays on your device. Lock In has no servers, no accounts and no
+        analytics, and it never sends your data to the developer or anyone else.
+      </p>
+
+      <h2>What Lock In records</h2>
+      <ul>
+        <li>
+          <b>Website names and time spent.</b> The hostname of each site you use (for example <code>youtube.com</code>),
+          how long you were actively on it, and when. Lock In does not record full addresses, page titles, page content,
+          search terms or anything you type.
+        </li>
+        <li><b>How long tabs were open</b> on each site, as a daily total.</li>
+        <li>
+          <b>Your settings:</b> your daily limits, weekdays-only choices, preferences, and your lock-in password. The
+          password itself is never stored, only a salted PBKDF2-SHA256 hash of it.
+        </li>
+        <li><b>Lock state for the day:</b> whether a site is locked, extended or unlocked with your password.</li>
+      </ul>
+      <p>
+        In Incognito windows (only if you allow the extension there), Lock In records time only on sites you have put a
+        limit on, so limits can't be dodged. Nothing else from Incognito is saved.
+      </p>
+
+      <h2>Where it is stored</h2>
+      <p>
+        Everything is stored in your browser's local extension storage (<code>chrome.storage.local</code>) on your
+        device. It is not uploaded anywhere.
+      </p>
+      <p>
+        <b>Optional sync.</b> If you turn on "Sync limits and settings" in Lock In's settings, your settings (limits,
+        weekdays-only choices, preferences, the password hash and any pending password reset) are copied to
+        <code>chrome.storage.sync</code>. Chrome sync then carries them to other computers signed in to your Chrome
+        profile, under
+        <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Your browsing history is never
+        synced. Sync is off until you turn it on, and you can turn it off at any time.
+      </p>
+
+      <h2>What Lock In does not do</h2>
+      <ul>
+        <li>It does not send any data to the developer or to any third party.</li>
+        <li>It does not sell, share or transfer your data, and does not use it for advertising.</li>
+        <li>It does not use analytics, tracking pixels, cookies or remote code.</li>
+        <li>It does not use your data for anything except showing you your own usage and enforcing your own limits.</li>
+      </ul>
+
+      <h2>Why it needs its permissions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Used for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Access to websites (http/https)</td><td>Showing the lock screen on a site you've limited, and knowing which site the active tab is on.</td></tr>
+            <tr><td>Tabs</td><td>Knowing which tab is in front, so only time you actually spend on a site counts.</td></tr>
+            <tr><td>Idle</td><td>Pausing the clock when you step away from the computer.</td></tr>
+            <tr><td>Storage, unlimited storage</td><td>Keeping your history and settings on your device.</td></tr>
+            <tr><td>Alarms</td><td>Saving time every 30 seconds and locking a site the moment its limit is reached.</td></tr>
+            <tr><td>Notifications</td><td>Warning you 5 minutes before a limit and when a site locks.</td></tr>
+            <tr><td>Scripting</td><td>Adding the lock screen to tabs that were already open when you installed Lock In.</td></tr>
+            <tr><td>Favicon</td><td>Showing site icons on the dashboard, read from Chrome's own local icon cache.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Your control over your data</h2>
+      <ul>
+        <li>See everything Lock In has recorded on its dashboard.</li>
+        <li>Export it any time as CSV or JSON from Settings.</li>
+        <li>Delete all tracking data from Settings.</li>
+        <li>Set how long minute-by-minute detail is kept; older days are reduced to hourly totals.</li>
+        <li>Uninstalling Lock In removes all of its local data from your browser.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>Lock In is a general-audience productivity tool. It does not knowingly collect information from anyone, including children, because it collects nothing off your device.</p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the new version will be posted on this page with a new "last updated" date. If a future
+        version ever needed to send data off your device, it would ask you first.
+      </p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy: use the support link on Lock In's Chrome Web Store page.</p>
+
+      <footer><a href="./">Lock In</a> · <a href="privacy.html">Privacy policy</a></footer>
+    </main>
+  </body>
+</html>
