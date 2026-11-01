@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lock In</title>
+    <link rel="stylesheet" href="../lib/tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <span class="wordmark">Lock In</span>
+      <label class="switch">
+        <input type="checkbox" id="tracking" role="switch" />
+        <span class="switch-track" aria-hidden="true"></span>
+        <span class="sr" id="tracking-label">Tracking</span>
+      </label>
+    </header>
+
+    <p class="alert" id="save-alert" role="alert" hidden></p>
+
+    <form class="pause" id="pause" hidden>
+      <label class="field">
+        <span>Pausing stops your limits from counting. Enter your password.</span>
+        <input type="password" id="pause-pw" autocomplete="off" />
+      </label>
+      <p class="error" id="pause-error" role="alert"></p>
+      <div class="row">
+        <button class="btn ghost small" type="button" id="pause-cancel">Keep tracking</button>
+        <button class="btn small" type="submit">Pause</button>
+      </div>
+    </form>
+
+    <section class="current" id="current"></section>
+
+    <section class="today">
+      <div class="today-head">
+        <span>Today</span>
+        <b id="today-total">0s</b>
+      </div>
+      <ol class="top" id="top"></ol>
+    </section>
+
+    <button class="btn wide" type="button" id="open">Open dashboard</button>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lock In</title>
+    <link rel="icon" href="../icons/icon32.png" />
+    <link rel="stylesheet" href="../lib/tokens.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="top">
+      <span class="wordmark">Lock In</span>
+      <div class="top-right">
+        <span class="store" id="store"></span>
+        <label class="switch">
+          <input type="checkbox" id="tracking" role="switch" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span id="tracking-label">Tracking</span>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <p class="alert" id="save-alert" role="alert" hidden></p>
+      <div class="notice" id="reset-alert" role="status" hidden></div>
+      <div class="notice" id="incognito-alert" hidden>
+        <p>
+          <b>Incognito windows aren't covered yet.</b> Chrome doesn't run extensions in Incognito unless you allow it,
+          so a locked site is one Incognito window away. Open the extension's details and turn on "Allow in Incognito".
+          Lock In only records Incognito time on sites you've limited.
+        </p>
+        <div class="notice-actions">
+          <button class="btn small" type="button" id="incognito-open">Open extension settings</button>
+          <button class="linkbtn" type="button" id="incognito-dismiss">Dismiss</button>
+        </div>
+      </div>
+      <section class="timecard" aria-labelledby="hero">
+        <div class="range-row">
+          <div class="ranges" role="group" aria-label="Time range">
+            <button type="button" data-range="today" aria-pressed="true">Today</button>
+            <button type="button" data-range="yesterday" aria-pressed="false">Yesterday</button>
+            <button type="button" data-range="7d" aria-pressed="false">7 days</button>
+            <button type="button" data-range="30d" aria-pressed="false">30 days</button>
+            <button type="button" data-range="all" aria-pressed="false">All time</button>
+            <button type="button" data-range="custom" aria-pressed="false">Custom</button>
+          </div>
+          <form class="custom" id="custom" hidden>
+            <label>From <input type="datetime-local" id="from" required /></label>
+            <label>To <input type="datetime-local" id="to" required /></label>
+            <button class="btn small" type="submit">Show</button>
+          </form>
+        </div>
+        <h1 class="hero" id="hero">&nbsp;</h1>
+        <p class="sub" id="sub"></p>
+        <div class="strip" id="strip"></div>
+      </section>
+
+      <div class="grid">
+        <section class="panel" aria-labelledby="sites-h">
+          <header class="panel-head">
+            <h2 id="sites-h">Sites</h2>
+            <span class="meta" id="sites-meta"></span>
+          </header>
+          <div id="sites"></div>
+        </section>
+
+        <div class="side">
+          <section class="panel" id="limits-panel" aria-labelledby="limits-h">
+            <header class="panel-head">
+              <h2 id="limits-h">Daily limits</h2>
+              <span class="meta">Resets at midnight</span>
+            </header>
+            <ul class="limits" id="limits"></ul>
+            <form class="add-limit" id="add-limit" novalidate>
+              <label class="field wide">
+                <span>Site</span>
+                <input id="limit-domain" list="host-suggestions" placeholder="youtube.com" autocomplete="off" required />
+              </label>
+              <label class="field">
+                <span>Hours</span>
+                <input id="limit-h" type="number" min="0" max="23" value="0" inputmode="numeric" />
+              </label>
+              <label class="field">
+                <span>Minutes</span>
+                <input id="limit-m" type="number" min="0" max="59" value="30" inputmode="numeric" />
+              </label>
+              <label class="check wide">
+                <input type="checkbox" id="limit-weekdays" />
+                <span>Weekdays only (Mon–Fri). Weekends are free.</span>
+              </label>
+              <p class="hint wide">Set 0 hours 0 minutes to block a site completely.</p>
+              <button class="btn" type="submit">Add limit</button>
+              <p class="error" id="limit-error" role="alert"></p>
+              <datalist id="host-suggestions"></datalist>
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="hours-h">
+            <header class="panel-head">
+              <h2 id="hours-h">When you're online</h2>
+              <span class="meta" id="hours-meta"></span>
+            </header>
+            <div class="hours" id="hours"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel settings" aria-labelledby="settings-h">
+        <header class="panel-head">
+          <h2 id="settings-h">Settings</h2>
+          <span class="meta" id="privacy-meta">Everything stays in this browser. Nothing is sent anywhere.</span>
+        </header>
+        <div class="settings-grid">
+          <form id="prefs" class="stack">
+            <label class="field">
+              <span>Stop counting after this many seconds of no activity</span>
+              <input id="idle" type="number" min="15" max="3600" step="5" />
+              <small>Moving the mouse, scrolling, touching the trackpad or typing all count as activity. A tab playing audio or video counts too.</small>
+            </label>
+            <label class="field">
+              <span>Length of an extension, in minutes</span>
+              <input id="extend" type="number" min="1" max="120" />
+            </label>
+            <label class="field">
+              <span>Keep minute-by-minute sessions for this many days</span>
+              <input id="detail" type="number" min="0" max="3650" />
+              <small>Older days are compressed to hourly totals. Daily totals are kept forever. 0 keeps everything.</small>
+            </label>
+          </form>
+
+          <form id="change-pw" class="stack">
+            <h3>Change password</h3>
+            <label class="field"><span>Current password</span><input type="password" id="pw-cur" autocomplete="current-password" required /></label>
+            <label class="field"><span>New password</span><input type="password" id="pw-new" autocomplete="new-password" minlength="4" required /></label>
+            <label class="field"><span>New password again</span><input type="password" id="pw-new2" autocomplete="new-password" required /></label>
+            <p class="error" id="pw-change-msg" role="alert"></p>
+            <button class="btn" type="submit">Change password</button>
+            <button class="linkbtn forgot" type="button" data-forgot>Forgot your password?</button>
+          </form>
+
+          <div class="stack">
+            <h3>Sync</h3>
+            <label class="switch">
+              <input type="checkbox" id="sync" role="switch" />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Sync limits and settings to my other computers</span>
+            </label>
+            <small class="hint">
+              Uses your Chrome account's sync, so turn on Chrome sync too. Your limits, preferences and password (hashed)
+              travel; your browsing history never leaves this computer.
+            </small>
+            <p class="error" id="sync-msg" role="status"></p>
+
+            <h3>Your data</h3>
+            <p class="data-stats" id="data-stats"></p>
+            <div class="btn-row">
+              <button class="btn ghost" type="button" id="export-csv">Export CSV</button>
+              <button class="btn ghost" type="button" id="export">Export as JSON</button>
+              <button class="btn ghost" type="button" id="import">Import JSON</button>
+              <input type="file" id="import-file" accept="application/json,.json" hidden />
+            </div>
+            <button class="btn danger" type="button" id="wipe">Delete all tracking data</button>
+            <p class="error" id="data-msg" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="setup" class="dlg" aria-labelledby="setup-h">
+      <form id="setup-form" novalidate>
+        <p class="eyebrow" id="setup-eyebrow">Before anything else</p>
+        <h2 id="setup-h">Set your lock-in password</h2>
+        <p id="setup-text">
+          When a site hits its daily limit, it gets locked. This password is the only way to cancel a lock, so pick one
+          you won't type on impulse. Or have a friend set it.
+        </p>
+        <label class="field"><span>Password</span><input type="password" id="setup-pw" autocomplete="new-password" required /></label>
+        <label class="field"><span>Type it again</span><input type="password" id="setup-pw2" autocomplete="new-password" required /></label>
+        <p class="error" id="setup-error" role="alert"></p>
+        <div class="dlg-actions"><button class="btn" type="submit">Save password</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="pw" class="dlg" aria-labelledby="pw-title">
+      <form id="pw-form" novalidate>
+        <h2 id="pw-title"></h2>
+        <p id="pw-body"></p>
+        <label class="field"><span>Lock-in password</span><input type="password" id="pw-input" autocomplete="off" /></label>
+        <p class="error" id="pw-error" role="alert"></p>
+        <div class="dlg-actions">
+          <button class="linkbtn forgot" type="button" data-forgot>Forgot it?</button>
+          <button class="btn ghost" type="button" id="pw-cancel">Cancel</button>
+          <button class="btn" type="submit">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="friction" class="dlg" aria-labelledby="fr-title">
+      <div class="fr">
+        <p class="eyebrow" id="fr-step"></p>
+        <div class="fr-dots" id="fr-dots" aria-hidden="true"></div>
+        <h2 id="fr-title"></h2>
+        <p id="fr-body"></p>
+        <div class="dlg-actions">
+          <button class="btn ghost" type="button" id="fr-no">You're right. Keep it</button>
+          <button class="btn" type="button" id="fr-yes" disabled></button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="tip" id="tip" role="tooltip" hidden></div>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

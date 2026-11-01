@@ -1,0 +1,218 @@
+/* Lock In design tokens, shared by the dashboard and popup.
+   The look: a time-clock card. Sage card stock, ink-blue print, a red stamp for anything locked. */
+
+:root {
+  --paper: #d9e2d6;
+  --card: #e7eee4;
+  --field: #f4f8f2;
+  --ink: #1b2e4b;
+  --ink-2: #55657a;
+  --rule: rgba(27, 46, 75, 0.14);
+  --rule-soft: rgba(27, 46, 75, 0.07);
+  --red: #c8342b;
+  --ochre: #a86a12;
+  --on-ink: #e7eee4;
+
+  /* Site colors, assigned by rank. */
+  --c0: #2f5d8a;
+  --c1: #3c7a57;
+  --c2: #b07418;
+  --c3: #7a4f8f;
+  --c4: #a4483f;
+  --c5: #2c7d84;
+  --c6: #6b6f2a;
+  --c-other: #9aa5ae;
+
+  --display: 'DIN Condensed', 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1828;
+    --card: #142238;
+    --field: #0f1b2d;
+    --ink: #dbe5d8;
+    --ink-2: #92a2b4;
+    --rule: rgba(219, 229, 216, 0.14);
+    --rule-soft: rgba(219, 229, 216, 0.06);
+    --red: #e3594f;
+    --ochre: #d89a3c;
+    --on-ink: #142238;
+
+    --c0: #6f9fd0;
+    --c1: #6fb48a;
+    --c2: #d9a349;
+    --c3: #b08ac4;
+    --c4: #d77d72;
+    --c5: #5fb5bb;
+    --c6: #b0b461;
+    --c-other: #56657a;
+
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.45 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.btn {
+  appearance: none;
+  cursor: pointer;
+  min-height: 42px;
+  padding: 11px 16px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 700 17px/1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.btn:hover {
+  filter: brightness(1.12);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn.ghost:hover {
+  background: var(--rule-soft);
+  filter: none;
+}
+.btn.danger {
+  background: transparent;
+  border-color: var(--red);
+  color: var(--red);
+}
+.btn.danger:hover {
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  filter: none;
+}
+.btn.small {
+  min-height: 36px;
+  padding: 9px 12px 6px;
+  font-size: 15px;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+.field > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.field small {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  background: var(--field);
+  font-variant-numeric: tabular-nums;
+}
+.field input:focus {
+  border-color: var(--ink);
+}
+
+.error {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 13.5px;
+  color: var(--red);
+}
+.error.ok {
+  color: var(--c1);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  user-select: none;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.switch-track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--c-other);
+  transition: background-color 0.15s;
+}
+.switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--card);
+  transition: transform 0.15s;
+}
+.switch input:checked + .switch-track {
+  background: var(--c1);
+}
+.switch input:checked + .switch-track::after {
+  transform: translateX(18px);
+}
+.switch input:focus-visible + .switch-track {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
