@@ -847,3 +847,14 @@ main,
 .dlg-actions .btn:disabled {
   opacity: 0.45;
 }
+
+.foot {
+  margin: 28px 0 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.foot a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}

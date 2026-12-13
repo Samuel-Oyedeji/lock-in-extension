@@ -14,10 +14,13 @@ import {
   limitState,
   fmtLimitShort,
   RESET_WAIT_MS,
+  REVIEW_URL,
 } from '../lib/core.js';
 import { hashPassword, checkPassword } from '../lib/password.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
+
+$('#rate-link').href = REVIEW_URL;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const send = (msg) => chrome.runtime.sendMessage(msg).catch(() => ({}));
 const COLORS = 7;

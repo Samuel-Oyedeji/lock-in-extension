@@ -1,4 +1,4 @@
-import { dayKey, hostOf, matches, fmtDur, fmtLimit, getSettings, saveSettings, limitState } from '../lib/core.js';
+import { dayKey, hostOf, matches, fmtDur, fmtLimit, getSettings, saveSettings, limitState, REVIEW_URL, DAY_MS } from '../lib/core.js';
 import { checkPassword } from '../lib/password.js';
 
 const $ = (s) => document.querySelector(s);
@@ -97,6 +97,40 @@ $('#pause-cancel').addEventListener('click', () => {
   $('#pause-error').textContent = '';
 });
 $('#open').addEventListener('click', () => chrome.runtime.sendMessage({ type: 'openDashboard' }).then(() => window.close()));
+
+// Ask for a rating once, after a few days of use. "Not now" asks again in two weeks; rating or a
+// second "Not now" stops it for good. State lives in storage.local under `rate`.
+const RATE_AFTER = 5 * DAY_MS;
+const RATE_SNOOZE = 14 * DAY_MS;
+async function setRate(patch) {
+  const { rate } = await chrome.storage.local.get('rate');
+  await chrome.storage.local.set({ rate: { ...rate, ...patch } });
+}
+async function initRate() {
+  const now = Date.now();
+  let { rate } = await chrome.storage.local.get('rate');
+  if (!rate?.since) {
+    rate = { since: now, ...rate };
+    await chrome.storage.local.set({ rate });
+  }
+  $('#rate').hidden = !!rate.done || now - rate.since < RATE_AFTER || now < (rate.snooze || 0);
+}
+async function openReviews() {
+  await setRate({ done: true });
+  await chrome.tabs.create({ url: REVIEW_URL });
+  window.close();
+}
+$('#rate-go').addEventListener('click', openReviews);
+$('#rate-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  openReviews();
+});
+$('#rate-later').addEventListener('click', async () => {
+  const { rate } = await chrome.storage.local.get('rate');
+  await setRate(rate?.snooze ? { done: true } : { snooze: Date.now() + RATE_SNOOZE });
+  $('#rate').hidden = true;
+});
+initRate();
 
 // Bank the running segment first so the numbers are current.
 chrome.runtime.sendMessage({ type: 'refresh' }).finally(render);

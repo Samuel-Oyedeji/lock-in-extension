@@ -14,6 +14,10 @@
 
 export const DAY_MS = 86400000;
 
+// The Chrome Web Store listing. Reviews live on the store page, not in the extension.
+export const STORE_ID = 'ofangcmjfljinopjplfhclaanabfiajf';
+export const REVIEW_URL = `https://chromewebstore.google.com/detail/${STORE_ID}/reviews`;
+
 export const DEFAULT_SETTINGS = {
   tracking: true,
   idleSeconds: 120,
